@@ -20,6 +20,14 @@
       minimumReleaseAge: "3 days",
     },
     {
+      description: "Auto-merge non-major claude-code-action updates",
+      matchManagers: ["github-actions"],
+      matchPackageNames: ["anthropics/claude-code-action"],
+      matchUpdateTypes: ["minor", "patch", "digest"],
+      groupName: "claude-code-action",
+      automerge: true,
+    },
+    {
       description: "Mise Tools Group",
       matchManagers: ["mise"],
       groupName: "mise tools",
