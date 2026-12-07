@@ -11,5 +11,5 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
   ref:
-    tag: 2026.1205.194543
+    tag: 2026.1206.153645
   url: oci://ghcr.io/fluxerapp/charts/fluxer
