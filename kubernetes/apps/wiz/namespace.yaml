@@ -1,0 +1,9 @@
+---
+# PodSecurity admission is removed cluster-wide (talos/control-plane/00-cluster.yaml),
+# so the Runtime Sensor's hostPID/hostPath needs no privileged label here.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: wiz
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled

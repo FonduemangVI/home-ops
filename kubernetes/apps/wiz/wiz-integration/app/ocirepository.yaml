@@ -1,0 +1,16 @@
+---
+# Wiz publishes signed charts to its OCI registry (commercial tenants only).
+# Subcharts (connector, admission controller, sensor) are bundled in the
+# unified chart, so this one tag moves all three.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: wiz-kubernetes-integration
+spec:
+  interval: 1h
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+  ref:
+    tag: 0.3.104
+  url: oci://public-registry.wiz.io/charts/wiz-kubernetes-integration

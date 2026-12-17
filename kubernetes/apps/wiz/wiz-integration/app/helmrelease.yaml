@@ -1,0 +1,66 @@
+---
+# Wiz unified chart: Kubernetes Connector + Broker, Admission Controller
+# (OPA + audit logs) and Runtime Sensor.
+# Admission Controller follows the Wiz GitOps (Argo CD / Flux) profile:
+# webhooks as tracked resources, cert lifecycle owned by cert-manager, and
+# webhook caBundle excluded from drift detection.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: wiz-integration
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: wiz-kubernetes-integration
+  interval: 1h
+  # cert-manager injects caBundle at runtime; don't treat it as drift
+  driftDetection:
+    mode: enabled
+    ignore:
+      - target:
+          group: admissionregistration.k8s.io
+          kind: ValidatingWebhookConfiguration
+        paths:
+          - /webhooks
+      - target:
+          group: admissionregistration.k8s.io
+          kind: MutatingWebhookConfiguration
+        paths:
+          - /webhooks
+  values:
+    global:
+      wizApiToken:
+        secret:
+          create: false
+          name: wiz-api-token
+
+    wiz-kubernetes-connector:
+      enabled: true
+      autoCreateConnector:
+        # Talos is not a managed CSP flavour: generic Kubernetes
+        clusterFlavor: Kubernetes
+        connectorName: talos-k8s
+      wiz-broker:
+        enabled: true
+
+    wiz-admission-controller:
+      enabled: true
+      webhook:
+        useHelmHooks: false
+        createSelfSignedCert: true
+      opaWebhook:
+        enabled: true
+      kubernetesAuditLogsWebhook:
+        enabled: true
+      imageIntegrityWebhook:
+        enabled: false
+
+    wiz-sensor:
+      enabled: true
+      imagePullSecret:
+        create: false
+        name: sensor-image-pull
+      diskScan:
+        enabled: true
+      podAnnotations:
+        secret.reloader.stakater.com/reload: sensor-image-pull
