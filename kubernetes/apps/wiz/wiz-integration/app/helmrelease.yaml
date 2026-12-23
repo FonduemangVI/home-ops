@@ -39,7 +39,7 @@ spec:
       autoCreateConnector:
         # Talos is not a managed CSP flavour: generic Kubernetes
         clusterFlavor: Kubernetes
-        connectorName: talos-k8s
+        connectorName: michaelt-talos-k8s
       wiz-broker:
         enabled: true
 
