@@ -7,7 +7,7 @@ spec:
   chart:
     spec:
       chart: radar
-      version: 1.24.1
+      version: 1.25.0
       sourceRef:
         kind: HelmRepository
         name: skyhook
@@ -46,6 +46,17 @@ spec:
           sectionName: https
       hostnames:
         - radar.k8s.vaultlabs1226.com
+    # Only the envoy-internal proxy may connect. Kubelet probes still work: Cilium
+    # always allows traffic from the pod's own node.
+    networkPolicy:
+      enabled: true
+      from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-internal
     rbac:
       podExec: true
       portForward: true
